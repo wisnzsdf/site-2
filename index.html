@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMENEM STUDIO SP Z O O | Creative Advertising, Publishing & AR Media</title>
+    <meta name="description" content="Innovative advertising agency, publishers, and printing support studio based in Warszawa, Poland. Fusing physical print with digital AR experiences.">
+    <style>
+        /* DESIGN SYSTEM: CREATIVE AGENCY & CMYK NEON */
+        :root {
+            --bg-base: #0B0914;         /* Deep Indigo Dark */
+            --bg-surface: #151226;      /* Lighter Indigo Surface */
+            --cmyk-cyan: #00FFFF;       /* Neon Cyan */
+            --cmyk-magenta: #FF00FF;    /* Neon Magenta */
+            --cmyk-yellow: #FFFF00;     /* Neon Yellow */
+            --text-main: #F8FAFC;       /* Off-White */
+            --text-muted: #94A3B8;      /* Slate Gray */
+            --border-glow: rgba(255, 0, 255, 0.2);
+            
+            --font-display: 'Syne', 'Clash Display', 'Montserrat', sans-serif;
+            --font-body: 'Inter', system-ui, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--text-main);
+            background-color: var(--bg-base);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* CMYK Ambient Glows */
+        .ambient-cyan {
+            position: fixed;
+            top: -20vh; left: -10vw;
+            width: 50vw; height: 50vh;
+            background: radial-gradient(circle, rgba(0, 255, 255, 0.1) 0%, transparent 60%);
+            border-radius: 50%;
+            z-index: -2;
+            pointer-events: none;
+        }
+        .ambient-magenta {
+            position: fixed;
+            bottom: -20vh; right: -10vw;
+            width: 60vw; height: 60vh;
+            background: radial-gradient(circle, rgba(255, 0, 255, 0.1) 0%, transparent 60%);
+            border-radius: 50%;
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        /* Abstract Dot Grid */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+            background-size: 30px 30px;
+            z-index: -3;
+            pointer-events: none;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            background: rgba(11, 9, 20, 0.85);
+            backdrop-filter: blur(12px);
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* Abstract Studio Icon */
+        .logo-icon {
+            width: 32px; height: 32px;
+            position: relative;
+            display: flex;
+            mix-blend-mode: screen;
+        }
+        .logo-icon::before, .logo-icon::after {
+            content: ''; position: absolute; border-radius: 50%; width: 24px; height: 24px;
+        }
+        .logo-icon::before { background: var(--cmyk-cyan); left: 0; top: 4px; opacity: 0.8;}
+        .logo-icon::after { background: var(--cmyk-magenta); right: 0; top: 4px; opacity: 0.8;}
+
+        .nav-links { display: flex; gap: 35px; font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px;}
+        .nav-links a { text-decoration: none; color: var(--text-muted); transition: color 0.3s; }
+        .nav-links a:hover { color: var(--cmyk-cyan); }
+
+        .btn-nav {
+            background: transparent;
+            color: var(--cmyk-magenta) !important;
+            padding: 10px 24px;
+            border: 1px solid var(--cmyk-magenta);
+            border-radius: 50px;
+            transition: all 0.3s;
+        }
+        .btn-nav:hover { background: var(--cmyk-magenta); color: var(--bg-base) !important; box-shadow: 0 0 20px rgba(255, 0, 255, 0.4); }
+
+        /* --- HERO SECTION --- */
+        header {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 140px 5% 60px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 60px;
+            align-items: center;
+            width: 100%;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: rgba(0, 255, 255, 0.1);
+            color: var(--cmyk-cyan);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(0, 255, 255, 0.3);
+        }
+
+        header h1 {
+            font-family: var(--font-display);
+            font-size: clamp(3rem, 5vw, 5rem);
+            line-height: 1.05;
+            font-weight: 800;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, var(--cmyk-cyan), var(--cmyk-magenta));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header p {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            max-width: 500px;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background: linear-gradient(90deg, var(--cmyk-cyan), var(--cmyk-magenta));
+            color: var(--bg-base);
+            padding: 18px 40px;
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(255, 0, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 255, 255, 0.4);
+        }
+
+        /* Abstract Agency Graphic */
+        .hero-graphic {
+            position: relative;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .print-mag {
+            width: 280px; height: 380px;
+            background: var(--bg-surface);
+            border: 1px solid rgba(255,255,255,0.1);
+            position: relative;
+            z-index: 2;
+            transform: rotate(-5deg);
+            box-shadow: 20px 20px 50px rgba(0,0,0,0.5);
+            padding: 20px;
+            display: flex; flex-direction: column;
+        }
+
+        .print-mag::before {
+            content: 'MAGAZINE VOL.1'; font-family: var(--font-display); font-weight: 800; font-size: 1.5rem; color: var(--text-main);
+        }
+
+        .mag-image {
+            flex: 1; background: var(--bg-base); margin-top: 15px; border-radius: 4px; position: relative; overflow: hidden;
+            display: flex; align-items: center; justify-content: center;
+        }
+        
+        .mag-image::after {
+            content: 'AR TARGET'; color: var(--cmyk-magenta); font-weight: bold; font-size: 0.8rem; letter-spacing: 2px;
+        }
+
+        .print-mag-shadow {
+            position: absolute;
+            width: 280px; height: 380px;
+            background: linear-gradient(135deg, var(--cmyk-cyan), var(--cmyk-magenta));
+            opacity: 0.5;
+            z-index: 1;
+            transform: rotate(5deg) translate(30px, 20px);
+            filter: blur(20px);
+        }
+
+        /* --- OPERATIONS GRID --- */
+        .section {
+            padding: 100px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-family: var(--font-display);
+            font-size: 3rem;
+            color: var(--text-main);
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: var(--bg-surface);
+            border: 1px solid rgba(255,255,255,0.05);
+            padding: 40px;
+            border-radius: 16px;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%;
+            background: var(--cmyk-cyan); transition: width 0.3s ease; opacity: 0;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 255, 255, 0.1);
+        }
+        .service-card:hover::before { opacity: 1; }
+
+        .card-icon {
+            font-size: 2rem;
+            color: var(--cmyk-magenta);
+            margin-bottom: 25px;
+            display: inline-block;
+        }
+
+        .service-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--text-main);
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        /* --- APP PROMO (CRITICAL FOR GOOGLE PLAY CONSOLE) --- */
+        .app-promo {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 32px;
+            padding: 80px 5%;
+            margin: 60px 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            position: relative;
+        }
+
+        .app-text h2 {
+            font-family: var(--font-display);
+            font-size: 3.2rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .app-list { list-style: none; margin: 30px 0; }
+        .app-list li {
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            color: var(--text-muted);
+        }
+        .app-list li::before {
+            content: '✦';
+            color: var(--cmyk-yellow);
+            font-size: 1.2rem;
+        }
+
+        /* Mobile Device Mockup for AR App */
+        .mockup-phone {
+            width: 100%;
+            max-width: 320px;
+            height: 600px;
+            margin: 0 auto;
+            background: #000;
+            border: 12px solid #1A1A24;
+            border-radius: 40px;
+            padding: 15px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.8), 0 0 30px rgba(0, 255, 255, 0.2);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .phone-notch {
+            position: absolute;
+            top: 0; left: 50%; transform: translateX(-50%);
+            width: 100px; height: 25px;
+            background: #1A1A24;
+            border-bottom-left-radius: 12px;
+            border-bottom-right-radius: 12px;
+            z-index: 10;
+        }
+
+        .ui-screen {
+            flex: 1;
+            background: var(--bg-surface);
+            border-radius: 20px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .ui-camera {
+            flex: 1;
+            background: linear-gradient(180deg, #1A1A24 0%, #0B0914 100%);
+            position: relative;
+            display: flex; align-items: center; justify-content: center;
+        }
+        
+        .ar-overlay {
+            width: 80%; height: 60%;
+            border: 2px dashed var(--cmyk-cyan);
+            border-radius: 12px;
+            position: relative;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: inset 0 0 20px rgba(0, 255, 255, 0.2);
+        }
+        .ar-overlay::after {
+            content: 'SCANNING PRINT...';
+            color: var(--cmyk-cyan); font-weight: bold; font-size: 0.8rem; letter-spacing: 2px;
+        }
+
+        .ui-panel {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .ui-title { font-family: var(--font-display); font-weight: 800; color: var(--text-main); font-size: 1.1rem; }
+        .ui-sub { font-size: 0.8rem; color: var(--cmyk-magenta); margin-bottom: 15px;}
+
+        .ui-btn {
+            background: var(--text-main);
+            color: var(--bg-base);
+            text-align: center;
+            padding: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            border-radius: 50px;
+            font-size: 0.85rem;
+        }
+
+        /* --- VERIFICATION REGISTRY (EXACT D&B MATCH) --- */
+        .registry-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 60px;
+        }
+
+        .data-panel {
+            background: var(--bg-surface);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 16px;
+            padding: 40px;
+            position: relative;
+        }
+
+        .data-panel::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px;
+            background: linear-gradient(90deg, var(--cmyk-cyan), var(--cmyk-magenta), var(--cmyk-yellow));
+            border-radius: 16px 16px 0 0;
+        }
+
+        .data-row {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed rgba(255,255,255,0.05);
+        }
+        .data-row:last-child { border: none; margin: 0; padding: 0; }
+
+        .data-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            display: block;
+            letter-spacing: 1px;
+        }
+
+        .data-value {
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: var(--cmyk-cyan);
+            line-height: 1.5;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        input, textarea {
+            width: 100%;
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: var(--text-main);
+            padding: 16px;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            transition: all 0.3s;
+            border-radius: 8px;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--cmyk-magenta);
+            background: rgba(255,255,255,0.05);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #05040A;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding: 80px 5% 40px;
+            margin-top: 80px;
+        }
+
+        .footer-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 60px;
+        }
+
+        .footer-col h4 {
+            color: var(--cmyk-cyan);
+            font-family: var(--font-display);
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+        }
+
+        .footer-col ul { list-style: none; }
+        .footer-col li { margin-bottom: 12px; }
+        .footer-col a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+        .footer-col a:hover { color: var(--text-main); }
+
+        .copyright {
+            text-align: center;
+            font-size: 0.85rem;
+            color: #475569;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        @media (max-width: 992px) {
+            .hero-grid, .app-promo, .registry-grid { grid-template-columns: 1fr; }
+            .hero-graphic { display: none; }
+            .nav-links { display: none; }
+            header { padding-top: 140px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ambient-cyan"></div>
+    <div class="ambient-magenta"></div>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="logo">
+            <div class="logo-icon"></div>
+            EMENEM STUDIO
+        </div>
+        <div class="nav-links">
+            <a href="#services">Creative Services</a>
+            <a href="#app">AR Platform</a>
+            <a href="#registry">Corporate Identity</a>
+            <a href="#contact" class="btn-nav">Client Login</a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header>
+        <div class="hero-grid">
+            <div>
+                <div class="hero-tag">Advertising, Print & Digital Media</div>
+                <h1>Where Physical Print Meets <br><span class="text-gradient">Augmented Reality</span>.</h1>
+                <p>EMENEM STUDIO SP Z O O is a leading creative agency and publisher in Warsaw, Poland. We bridge the gap between traditional print media and interactive digital experiences.</p>
+                <a href="#app" class="btn-primary">Explore Emenem AR</a>
+            </div>
+            
+            <!-- Abstract Agency Graphic -->
+            <div class="hero-graphic">
+                <div class="print-mag-shadow"></div>
+                <div class="print-mag">
+                    <div class="mag-image"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- CORPORATE SERVICES (D&B ALIGNED) -->
+    <section id="services" class="section">
+        <div class="section-header">
+            <h2>Agency Capabilities</h2>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="card-icon">✧</div>
+                <h3>Advertising & PR</h3>
+                <p>Providing full-service Advertising, Public Relations, and Related Services. We design impactful campaigns that elevate brands across physical and digital channels.</p>
+            </div>
+            <div class="service-card">
+                <div class="card-icon">📚</div>
+                <h3>Publishing & Print</h3>
+                <p>Operating as Newspaper, Periodical, and Book Publishers. We manage high-volume Printing and Related Support Activities for our B2B clients.</p>
+            </div>
+            <div class="service-card">
+                <div class="card-icon">💿</div>
+                <h3>Optical & Digital Media</h3>
+                <p>Expertise in the Manufacturing and Reproducing of Magnetic and Optical Media, delivering high-fidelity physical copies synced with our digital cloud infrastructure.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- B2C/B2B APP PROMO (CRUCIAL FOR GOOGLE PLAY CONSOLE) -->
+    <section id="app" class="section" style="padding-top: 0;">
+        <div class="app-promo">
+            <div class="app-text">
+                <div class="hero-tag" style="background: transparent; color: var(--text-muted); border-color: rgba(255,255,255,0.2);">Google Play Developer Entity</div>
+                <h2>Emenem AR Print App</h2>
+                <p style="font-size: 1.15rem; color: var(--text-main); margin-bottom: 15px; font-weight: 600;">
+                    To seamlessly connect our publishing division with modern interactive technology, <strong>EMENEM STUDIO SP Z O O has developed a proprietary AR application.</strong>
+                </p>
+                <p style="color: var(--text-muted); line-height: 1.7;">
+                    The <em>Emenem AR Print</em> app allows readers and clients to scan our printed magazines, books, and optical media packaging. The app uses augmented reality to instantly unlock exclusive video content, 3D brand advertisements, and interactive editorial features directly on their Android devices.
+                </p>
+                
+                <ul class="app-list">
+                    <li>AR Scanner: Bring static printed pages and advertisements to life.</li>
+                    <li>Exclusive Content: Access hidden videos and interviews from our periodicals.</li>
+                    <li>Optical Media Sync: Scan physical discs to download digital high-res assets.</li>
+                    <li>Digital Portfolio: View our agency's advertising campaigns and publications.</li>
+                </ul>
+            </div>
+            
+            <!-- CSS Phone Mockup -->
+            <div class="mockup-phone">
+                <div class="phone-notch"></div>
+                <div class="ui-screen">
+                    <div class="ui-camera">
+                        <div class="ar-overlay"></div>
+                    </div>
+                    
+                    <div class="ui-panel">
+                        <div class="ui-title">Magazine Vol.4 Detected</div>
+                        <div class="ui-sub">Interactive 3D Ad Campaign</div>
+                        <div class="ui-btn">Initialize AR Overlay</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VERIFICATION REGISTRY (EXACT D&B MATCH WITH CITATIONS) -->
+    <section id="registry" class="section">
+        <div class="section-header">
+            <h2>Corporate Database Registry</h2>
+        </div>
+        <div class="registry-grid">
+            
+            <!-- D&B Verified Data -->
+            <div class="data-panel">
+                <div class="data-row">
+                    <span class="data-label">Legal Entity Name</span>
+                    <span class="data-value">EMENEM STUDIO SP Z O O</span>
+                </div>
+                <div class="data-row">
+                    <span class="data-label">Key Principal</span>
+                    <span class="data-value">Skulski Michał</span>
+                </div>
+                <div class="data-row">
+                    <span class="data-label">Industry Classification Profile</span>
+                    <span class="data-value" style="font-size: 0.95rem; line-height: 1.6; color: var(--text-main);">
+                        • Advertising, Public Relations, and Related Services<br>
+                        • Other Professional, Scientific, and Technical Services<br>
+                        • Newspaper, Periodical, Book, and Directory Publishers<br>
+                        • Printing and Related Support Activities<br>
+                        • Manufacturing and Reproducing Magnetic and Optical Media
+                    </span>
+                </div>
+                <div class="data-row">
+                    <span class="data-label">Registered Headquarters Address</span>
+                    <span class="data-value" style="font-size: 0.95rem; color: var(--text-main);">
+                        Ul. Improwizacji 5-48 Warszawa<br>
+                        mazowieckie, 01-992<br>
+                        Poland
+                    </span>
+                </div>
+                <div class="data-row" style="border: none;">
+                    <span class="data-label">Official Support Endpoint</span>
+                    <span class="data-value" style="color: var(--cmyk-magenta);">info@emenemstudio.cloud</span>
+                </div>
+            </div>
+
+            <!-- Inquiries Form -->
+            <div id="contact">
+                <h3 style="font-family: var(--font-display); font-size: 1.8rem; margin-bottom: 20px; text-transform: uppercase;">Agency Inquiries</h3>
+                <p style="color: var(--text-muted); margin-bottom: 30px;">Contact our studio to discuss advertising campaigns, bulk printing and publishing support, or request technical assistance for the AR app.</p>
+                
+                <form onsubmit="event.preventDefault();">
+                    <input type="text" placeholder="Brand / Organization Name" required>
+                    <input type="email" placeholder="Corporate Email Address" required>
+                    <textarea placeholder="Describe your advertising, publishing, or app support requirements..." rows="5" required></textarea>
+                    <button type="submit" class="btn-primary" style="width: 100%; border: none; cursor: pointer; border-radius: 8px;">Send Inquiry</button>
+                </form>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="logo" style="margin-bottom: 20px;">
+                    <div class="logo-icon"></div>
+                    EMENEM STUDIO
+                </div>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">Pioneering the intersection of traditional print media, advertising, and modern augmented reality in Poland.</p>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Digital Platforms</h4>
+                <ul>
+                    <li><a href="#">Google Play Publisher Status</a></li>
+                    <li><a href="#">Report AR Camera Issue</a></li>
+                    <li><a href="#" style="color: var(--text-main); font-weight: bold;">Request Account & Data Deletion</a></li>
+                    <li><a href="#">Camera & Sensor Permissions</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Legal & Compliance</h4>
+                <ul>
+                    <li><a href="#">Advertising Terms of Service</a></li>
+                    <li><a href="#">Publishing IP Rights</a></li>
+                    <li><a href="#">Privacy Policy (GDPR)</a></li>
+                    <li><a href="#">Cookie Policy</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2026 EMENEM STUDIO SP Z O O. Registered in Poland. All rights reserved.
+        </div>
+    </footer>
+
+</body>
+</html>
